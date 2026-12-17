@@ -3,7 +3,7 @@
 Versions follow semantic versioning. The `v1` tag always points at the latest
 1.x release; pin a full commit SHA if you want to review every update.
 
-## 1.0.0 - unreleased
+## 1.0.0 - 2026-17-12
 
 First release.
 
