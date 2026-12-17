@@ -1,0 +1,2 @@
+[{"number": 1, "state": "open", "security_advisory": {"ghsa_id": "GHSA-jfh8-c2jp-5v3q", "cve_id": "CVE-2021-44228"}},
+ {"number": 2, "state": "open", "security_advisory": {"ghsa_id": "GHSA-mmmm-pppp-qqqq", "cve_id": null}}]

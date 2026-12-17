@@ -1,0 +1,2 @@
+{"matches": [{"vulnerability": {"id": "GHSA-aaaa-bbbb-cccc"}, "relatedVulnerabilities": [{"id": "CVE-2024-0004"}]}],
+ "descriptor": {"name": "grype"}}

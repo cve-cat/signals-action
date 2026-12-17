@@ -1,0 +1,4 @@
+{"version": "2.1.0", "runs": [{"tool": {"driver": {"name": "Example", "rules": [
+   {"id": "CVE-2024-0002", "shortDescription": {"text": "example: CVE-2024-0002"}},
+   {"id": "UNUSED", "shortDescription": {"text": "Rule for CVE-2021-44228, never triggered"}}]}},
+  "results": [{"ruleId": "CVE-2024-0002", "ruleIndex": 0, "message": {"text": "Package example 1.0 is vulnerable"}}]}]}

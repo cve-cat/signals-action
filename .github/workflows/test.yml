@@ -1,0 +1,73 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-22.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tools
+        shell: bash
+        run: bash --version | head -n 1; jq --version; curl --version | head -n 1
+      - name: Fixtures
+        shell: bash
+        run: bash tests/run.sh
+      - name: Shellcheck
+        if: runner.os == 'Linux'
+        run: shellcheck check.sh tests/run.sh
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Live index, a match, mode warn
+        id: live
+        uses: ./
+        with:
+          findings: tests/fixtures/osv.json
+          mode: warn
+          on-unavailable: fail
+      - name: Check outputs
+        shell: bash
+        env:
+          COUNT: ${{ steps.live.outputs.count }}
+          IDS: ${{ steps.live.outputs.ids }}
+          REPORT: ${{ steps.live.outputs.report }}
+        run: |
+          echo "count=$COUNT ids=$IDS"
+          test "$COUNT" -ge 1
+          case " $IDS " in *" CVE-2021-44228 "*) ;; *) exit 1;; esac
+          jq -e '.hits | length >= 1' "$REPORT"
+      - name: Live index, a match, mode fail
+        id: failing
+        continue-on-error: true
+        uses: ./
+        with:
+          findings: tests/fixtures/osv.json
+      - name: Expect the failure
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.failing.outcome }}
+        run: test "$OUTCOME" = failure
+      - name: Nothing found
+        uses: ./
+        with:
+          findings: tests/fixtures/osv-clean.json

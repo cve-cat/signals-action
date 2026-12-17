@@ -1,0 +1,80 @@
+name: Signals by cve.cat
+description: Fail a build, or warn, when a dependency your scanner found has a vulnerability being exploited now, using the cve.cat signals index.
+author: cve.cat
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  findings:
+    description: >-
+      Path to your scanner's output: osv-scanner, Snyk, Trivy or Grype JSON,
+      SARIF, a CycloneDX SBOM with vulnerabilities, Dependabot alerts from the
+      GitHub API, or plain text with one ID per line. Several paths, one per
+      line; globs work.
+    required: true
+  format:
+    description: How to read findings. auto (default) works it out; or osv, snyk, sarif, trivy, grype, cyclonedx, github, ids.
+    required: false
+    default: auto
+  min-label:
+    description: Lowest cve.cat risk label that counts as a match. reported, confirmed, active (default), widespread, or none.
+    required: false
+    default: active
+  kev:
+    description: Whether a listing in CISA KEV counts as a match on its own. true (default) or false.
+    required: false
+    default: "true"
+  min-rating:
+    description: Lowest cve.cat summary rating that counts as a match on its own. low, medium, high, critical, or none (default).
+    required: false
+    default: none
+  mode:
+    description: fail (default) fails the step when anything matches; warn only reports.
+    required: false
+    default: fail
+  signals-url:
+    description: Where to download the signals index. Point it at your own mirror if you keep one.
+    required: false
+    default: https://cve.cat/v1/signals.json
+  signals-file:
+    description: A signals index already on disk. Used instead of downloading.
+    required: false
+    default: ""
+  on-unavailable:
+    description: What to do when the signals index cannot be downloaded or read. warn (default) skips the check with a warning; fail fails the step.
+    required: false
+    default: warn
+  max-age-hours:
+    description: Warn when the signals index is older than this many hours.
+    required: false
+    default: "48"
+
+outputs:
+  count:
+    description: How many IDs matched.
+    value: ${{ steps.check.outputs.count }}
+  ids:
+    description: The IDs that matched, separated by spaces.
+    value: ${{ steps.check.outputs.ids }}
+  report:
+    description: Path to a JSON report of the matches, with each one's signals and cve.cat link.
+    value: ${{ steps.check.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        INPUT_FINDINGS: ${{ inputs.findings }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_MIN_LABEL: ${{ inputs.min-label }}
+        INPUT_KEV: ${{ inputs.kev }}
+        INPUT_MIN_RATING: ${{ inputs.min-rating }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_SIGNALS_URL: ${{ inputs.signals-url }}
+        INPUT_SIGNALS_FILE: ${{ inputs.signals-file }}
+        INPUT_ON_UNAVAILABLE: ${{ inputs.on-unavailable }}
+        INPUT_MAX_AGE_HOURS: ${{ inputs.max-age-hours }}
+      run: bash "$GITHUB_ACTION_PATH/check.sh"

@@ -1,0 +1,2 @@
+{"SchemaVersion": 2, "ArtifactName": ".", "Results": [{"Target": "go.sum", "Vulnerabilities": [
+  {"VulnerabilityID": "CVE-2024-0003", "PkgName": "example.com/x", "Description": "See also CVE-2024-0001."}]}]}
