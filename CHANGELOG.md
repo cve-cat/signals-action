@@ -3,7 +3,12 @@
 Versions follow semantic versioning. The `v1` tag always points at the latest
 1.x release; pin a full commit SHA if you want to review every update.
 
-## 1.0.0 - 2026-17-12
+## 1.0.1 - 2026-12-17
+
+- Shorter action description, to fit the GitHub Marketplace limit of 125
+  characters. No change in behaviour.
+
+## 1.0.0 - 2026-12-17
 
 First release.
 

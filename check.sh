@@ -11,7 +11,7 @@
 # on-unavailable fail.
 set -euo pipefail
 
-VERSION="1.0.0"
+VERSION="1.0.1"
 UA="cvecat-signals-action/$VERSION (+https://github.com/cve-cat/signals-action)"
 SITE="https://cve.cat"
 

@@ -1,5 +1,5 @@
 name: Signals by cve.cat
-description: Fail a build, or warn, when a dependency your scanner found has a vulnerability being exploited now, using the cve.cat signals index.
+description: Fail or warn when a dependency has a vulnerability being exploited now, per the cve.cat signals index.
 author: cve.cat
 branding:
   icon: shield
